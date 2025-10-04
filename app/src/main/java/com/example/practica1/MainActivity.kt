@@ -28,17 +28,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             Practica1Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Pedro Monreal",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Saludo(name = "Pedro Monreal", modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
 }
 
-@Composable
+/*@Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     /*Text(
         text =  "$name!",
@@ -61,12 +58,21 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 
     }
 
-}
+}*/
 
-@Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
-    Practica1Theme {
-        Greeting("Pedro Monreal")
+fun Saludo(name: String, modifier: Modifier){
+    Column(
+        modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = name,
+            fontSize = 35.sp,
+            color = Color.Red)
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(text = "22130532",
+            fontSize = 25.sp)
+
     }
 }
